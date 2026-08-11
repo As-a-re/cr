@@ -218,14 +218,24 @@ export async function deleteReservation(id: string) {
 export async function getTables() {
   const { restaurantId } = await getOwnedRestaurantId()
   const supabase = await createClient()
+  const adminSupabase = createAdminClient()
 
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from('restaurant_tables')
     .select('*')
     .eq('restaurant_id', restaurantId)
     .order('table_number', { ascending: true })
 
-  if (error || !data) return []
+  if (error || !data || data.length === 0) {
+    const { data: adminData } = await adminSupabase
+      .from('restaurant_tables')
+      .select('*')
+      .eq('restaurant_id', restaurantId)
+      .order('table_number', { ascending: true })
+    if (adminData && adminData.length > 0) data = adminData
+  }
+
+  if (!data) return []
 
   return data.map((t) => ({
     ...t,
@@ -234,9 +244,9 @@ export async function getTables() {
   }))
 }
 
-export async function createTable(data: { tableNumber: number; capacity: number; section?: string }) {
+export async function createTable(data: { tableNumber: number; capacity: number; section?: string }, accessToken?: string) {
   const { restaurantId } = await getOwnedRestaurantId()
-  const supabase = await createClient()
+  const supabase = await createClient(accessToken)
   const adminSupabase = createAdminClient()
   const id = nanoid()
 
@@ -257,6 +267,8 @@ export async function createTable(data: { tableNumber: number; capacity: number;
   }
 
   revalidatePath('/admin/floorplan')
+  revalidatePath('/admin/pos')
+  revalidatePath('/admin')
   return id
 }
 
@@ -271,6 +283,63 @@ export async function updateTableStatus(tableId: string, status: string) {
     .eq('restaurant_id', restaurantId)
 
   if (error) throw new Error(error.message)
+
+  revalidatePath('/admin/floorplan')
+  revalidatePath('/admin/pos')
+}
+
+export async function updateTable(
+  tableId: string,
+  data: { tableNumber?: number; capacity?: number; section?: string; status?: string }
+) {
+  const { restaurantId } = await getOwnedRestaurantId()
+  const supabase = await createClient()
+  const adminSupabase = createAdminClient()
+
+  const payload: any = { updated_at: new Date().toISOString() }
+  if (data.tableNumber !== undefined) payload.table_number = data.tableNumber
+  if (data.capacity !== undefined) payload.capacity = data.capacity
+  if (data.section !== undefined) payload.section = data.section
+  if (data.status !== undefined) payload.status = data.status
+
+  const { error } = await supabase
+    .from('restaurant_tables')
+    .update(payload)
+    .eq('id', tableId)
+    .eq('restaurant_id', restaurantId)
+
+  if (error) {
+    const { error: adminErr } = await adminSupabase
+      .from('restaurant_tables')
+      .update(payload)
+      .eq('id', tableId)
+      .eq('restaurant_id', restaurantId)
+    if (adminErr) throw new Error(adminErr.message)
+  }
+
+  revalidatePath('/admin/floorplan')
+  revalidatePath('/admin/pos')
+}
+
+export async function deleteTable(tableId: string) {
+  const { restaurantId } = await getOwnedRestaurantId()
+  const supabase = await createClient()
+  const adminSupabase = createAdminClient()
+
+  const { error } = await supabase
+    .from('restaurant_tables')
+    .delete()
+    .eq('id', tableId)
+    .eq('restaurant_id', restaurantId)
+
+  if (error) {
+    const { error: adminErr } = await adminSupabase
+      .from('restaurant_tables')
+      .delete()
+      .eq('id', tableId)
+      .eq('restaurant_id', restaurantId)
+    if (adminErr) throw new Error(adminErr.message)
+  }
 
   revalidatePath('/admin/floorplan')
   revalidatePath('/admin/pos')

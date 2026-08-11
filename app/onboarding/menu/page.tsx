@@ -19,6 +19,13 @@ interface MenuItem {
   price: string
 }
 
+interface SetupTable {
+  id: string
+  tableNumber: number
+  capacity: number
+  section: string
+}
+
 export default function MenuSetupPage() {
   const router = useRouter()
   const [restaurantId, setRestaurantId] = useState<string | null>(null)
@@ -29,6 +36,13 @@ export default function MenuSetupPage() {
 
   const [menuItems, setMenuItems] = useState<MenuItem[]>([
     { id: '1', name: '', category: 'Appetizers', price: '' },
+  ])
+
+  const [setupTables, setSetupTables] = useState<SetupTable[]>([
+    { id: 't1', tableNumber: 1, capacity: 2, section: 'Main Dining' },
+    { id: 't2', tableNumber: 2, capacity: 4, section: 'Main Dining' },
+    { id: 't3', tableNumber: 3, capacity: 4, section: 'Patio' },
+    { id: 't4', tableNumber: 4, capacity: 6, section: 'VIP Room' },
   ])
 
   useEffect(() => {
@@ -50,6 +64,24 @@ export default function MenuSetupPage() {
       ...items,
       { id: Date.now().toString(), name: '', category: 'Entrees', price: '' },
     ])
+  }
+
+  const handleTableChange = (id: string, field: keyof SetupTable, value: any) => {
+    setSetupTables((tbls) =>
+      tbls.map((t) => (t.id === id ? { ...t, [field]: value } : t))
+    )
+  }
+
+  const addTable = () => {
+    const nextNum = setupTables.length ? Math.max(...setupTables.map((t) => t.tableNumber)) + 1 : 1
+    setSetupTables((tbls) => [
+      ...tbls,
+      { id: Date.now().toString(), tableNumber: nextNum, capacity: 4, section: 'Main Dining' },
+    ])
+  }
+
+  const removeTable = (id: string) => {
+    setSetupTables((tbls) => tbls.filter((t) => t.id !== id))
   }
 
   useEffect(() => {
@@ -98,20 +130,21 @@ export default function MenuSetupPage() {
         }, session?.access_token)
       }
 
-      // Seed a small default floor plan so POS/Floor Plan have real tables to work with.
-      await Promise.all([
-        createTable({ tableNumber: 1, capacity: 2, section: 'Main Dining' }, session?.access_token),
-        createTable({ tableNumber: 2, capacity: 4, section: 'Main Dining' }, session?.access_token),
-        createTable({ tableNumber: 3, capacity: 4, section: 'Main Dining' }, session?.access_token),
-        createTable({ tableNumber: 4, capacity: 6, section: 'Main Dining' }, session?.access_token),
-      ])
+      // Create restaurant tables
+      for (const tbl of setupTables) {
+        await createTable({
+          tableNumber: Number(tbl.tableNumber) || 1,
+          capacity: Number(tbl.capacity) || 2,
+          section: tbl.section || 'Main Dining',
+        }, session?.access_token)
+      }
 
       setSuccess(true)
       setTimeout(() => {
         router.push('/dashboard')
       }, 1500)
     } catch (err) {
-      setError('Failed to save menu. Please try again.')
+      setError('Failed to save menu and tables. Please try again.')
       setLoading(false)
     }
   }
@@ -309,6 +342,70 @@ export default function MenuSetupPage() {
               <Plus className="w-4 h-4" />
               Add Another Item
             </Button>
+
+            {/* Table Setup Section */}
+            <div className="pt-6 border-t border-slate-800 space-y-4">
+              <div>
+                <h3 className="text-lg font-bold text-white">Initial Table & Floorplan Setup</h3>
+                <p className="text-xs text-slate-400">
+                  Configure dining tables for your restaurant floorplan. You can also edit or add more tables anytime in Floor Plan settings.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {setupTables.map((tbl) => (
+                  <div key={tbl.id} className="p-3 bg-slate-800/40 border border-slate-700/80 rounded-xl flex items-center justify-between gap-3">
+                    <div className="grid grid-cols-3 gap-2 flex-1">
+                      <div>
+                        <Label className="text-[11px] text-slate-400">Table #</Label>
+                        <Input
+                          type="number"
+                          value={tbl.tableNumber}
+                          onChange={(e) => handleTableChange(tbl.id, 'tableNumber', parseInt(e.target.value) || 1)}
+                          className="bg-slate-900 border-slate-700 text-white text-xs h-8"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-[11px] text-slate-400">Seats Capacity</Label>
+                        <Input
+                          type="number"
+                          value={tbl.capacity}
+                          onChange={(e) => handleTableChange(tbl.id, 'capacity', parseInt(e.target.value) || 2)}
+                          className="bg-slate-900 border-slate-700 text-white text-xs h-8"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-[11px] text-slate-400">Section</Label>
+                        <Input
+                          value={tbl.section}
+                          onChange={(e) => handleTableChange(tbl.id, 'section', e.target.value)}
+                          placeholder="e.g. Main Dining, Patio"
+                          className="bg-slate-900 border-slate-700 text-white text-xs h-8"
+                        />
+                      </div>
+                    </div>
+                    {setupTables.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => removeTable(tbl.id)}
+                        className="text-red-400 hover:text-red-300 p-1"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                onClick={addTable}
+                className="w-full border-slate-700 text-slate-300 hover:bg-slate-800 gap-2 text-xs"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Table
+              </Button>
+            </div>
 
             {/* Error Message */}
             {error && (

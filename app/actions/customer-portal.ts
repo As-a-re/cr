@@ -354,6 +354,21 @@ export async function getCustomerOrders(restaurantId: string) {
 // Self-service reservations
 // ---------------------------------------------------------------------------
 
+export async function getRestaurantTableSummary(restaurantId: string) {
+  const admin = createAdminClient()
+  const { data: tables } = await admin
+    .from('restaurant_tables')
+    .select('id, table_number, capacity, status')
+    .eq('restaurant_id', restaurantId)
+
+  const total = tables?.length || 0
+  const available = tables?.filter((t) => t.status === 'available').length || 0
+  const occupied = tables?.filter((t) => t.status === 'occupied').length || 0
+  const reserved = tables?.filter((t) => t.status === 'reserved').length || 0
+
+  return { total, available, occupied, reserved }
+}
+
 export async function createCustomerReservation(data: {
   restaurantId: string
   firstName: string
@@ -368,12 +383,35 @@ export async function createCustomerReservation(data: {
 
   const { data: restaurant } = await admin
     .from('restaurants')
-    .select('online_reservations_enabled')
+    .select('online_reservations_enabled, name')
     .eq('id', data.restaurantId)
     .single()
 
   if (!restaurant || restaurant.online_reservations_enabled === false) {
     throw new Error('Online reservations are not available for this restaurant.')
+  }
+
+  // Verify restaurant tables
+  const { data: tables } = await admin
+    .from('restaurant_tables')
+    .select('*')
+    .eq('restaurant_id', data.restaurantId)
+
+  if (!tables || tables.length === 0) {
+    throw new Error(`There are currently no tables set up at ${restaurant.name || 'this location'}. Please contact the restaurant directly.`)
+  }
+
+  const availableTables = tables.filter((t) => t.status === 'available')
+  if (availableTables.length === 0) {
+    throw new Error('All tables at this restaurant are currently full or reserved. Please try a different time or call us.')
+  }
+
+  const suitableTable = availableTables
+    .filter((t) => t.capacity >= data.partySize)
+    .sort((a, b) => a.capacity - b.capacity)[0]
+
+  if (!suitableTable) {
+    throw new Error(`All tables suitable for a party of ${data.partySize} are currently full or reserved. Please try a smaller party size or call us.`)
   }
 
   let customer = await getCurrentCustomer(data.restaurantId)
@@ -410,6 +448,7 @@ export async function createCustomerReservation(data: {
     id: reservationId,
     restaurant_id: data.restaurantId,
     customer_id: customer!.id,
+    table_id: suitableTable.id,
     reservation_date: data.reservationDate,
     party_size: data.partySize,
     status: 'confirmed',
@@ -417,9 +456,17 @@ export async function createCustomerReservation(data: {
   })
   if (error) throw new Error(error.message)
 
+  // Mark assigned table as reserved in restaurant system
+  await admin
+    .from('restaurant_tables')
+    .update({ status: 'reserved', updated_at: new Date().toISOString() })
+    .eq('id', suitableTable.id)
+
   revalidatePath('/admin/reservations')
+  revalidatePath('/admin/floorplan')
+  revalidatePath('/admin')
   revalidatePath('/account')
-  return { id: reservationId }
+  return { id: reservationId, tableNumber: suitableTable.table_number }
 }
 
 export async function getCustomerReservations(restaurantId: string) {
@@ -483,4 +530,57 @@ export async function getFavoriteIds(restaurantId: string) {
     .select('menu_item_id')
     .eq('customer_id', customer.id)
   return (data || []).map((f) => f.menu_item_id)
+}
+
+// ---------------------------------------------------------------------------
+// Feedback & Reviews
+// ---------------------------------------------------------------------------
+
+export async function submitCustomerFeedback(data: {
+  restaurantId: string
+  rating: number
+  comment?: string
+  guestName?: string
+}) {
+  const customer = await getCurrentCustomer(data.restaurantId)
+  const admin = createAdminClient()
+  const id = nanoid()
+
+  const ratingClean = Math.max(1, Math.min(5, Math.round(data.rating)))
+
+  const { error } = await admin.from('feedback_entries').insert({
+    id,
+    restaurant_id: data.restaurantId,
+    customer_id: customer?.id || null,
+    guest_name: customer ? `${customer.first_name} ${customer.last_name}` : data.guestName || 'Valued Guest',
+    rating: ratingClean,
+    comment: data.comment || null,
+    status: ratingClean <= 3 ? 'needs_response' : 'new',
+  })
+
+  if (error) throw new Error(error.message)
+
+  revalidatePath('/admin/feedback')
+  revalidatePath('/account')
+  return { id }
+}
+
+export async function getCustomerFeedback(restaurantId: string) {
+  const customer = await getCurrentCustomer(restaurantId)
+  if (!customer) return []
+
+  const admin = createAdminClient()
+  const { data } = await admin
+    .from('feedback_entries')
+    .select('*')
+    .eq('customer_id', customer.id)
+    .order('created_at', { ascending: false })
+
+  return (data || []).map((f) => ({
+    id: f.id,
+    rating: f.rating,
+    comment: f.comment,
+    status: f.status,
+    createdAt: f.created_at,
+  }))
 }

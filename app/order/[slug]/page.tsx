@@ -6,10 +6,21 @@ import { OrderMenuClient } from '@/components/customer-portal/order-menu-client'
 export default async function PublicOrderPage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }> | { slug: string }
 }) {
-  const { slug } = await params
-  const restaurant = await getRestaurantBySlug(slug)
+  const resolvedParams = await Promise.resolve(params)
+  const slug = resolvedParams?.slug
+
+  if (!slug) {
+    notFound()
+  }
+
+  let restaurant = null
+  try {
+    restaurant = await getRestaurantBySlug(slug)
+  } catch (e) {
+    console.error('Failed to load restaurant by slug:', e)
+  }
 
   if (!restaurant) notFound()
 
@@ -27,11 +38,22 @@ export default async function PublicOrderPage({
     )
   }
 
-  const [menu, account, favorites] = await Promise.all([
-    getPublicMenu(restaurant.id),
-    getMyAccount(restaurant.id),
-    getFavoriteIds(restaurant.id),
-  ])
+  let menu: any[] = []
+  let account: any = null
+  let favorites: string[] = []
+
+  try {
+    const results = await Promise.allSettled([
+      getPublicMenu(restaurant.id),
+      getMyAccount(restaurant.id),
+      getFavoriteIds(restaurant.id),
+    ])
+    menu = results[0].status === 'fulfilled' ? results[0].value || [] : []
+    account = results[1].status === 'fulfilled' ? results[1].value : null
+    favorites = results[2].status === 'fulfilled' ? results[2].value || [] : []
+  } catch (err) {
+    console.error('Error fetching order menu details:', err)
+  }
 
   return (
     <OrderMenuClient
