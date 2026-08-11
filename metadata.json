@@ -1,0 +1,8 @@
+{
+  "name": "Restaurant CRM",
+  "description": "Restaurant Management System with POS, Reservations, Customers, and Analytics",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
