@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
-ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.prfofiles ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for profiles
 CREATE POLICY "Users can view their own profile" ON public.profiles
@@ -542,7 +542,7 @@ CREATE POLICY "Staff can view suppliers" ON public.suppliers
   );
 
 CREATE POLICY "Staff can manage suppliers" ON public.suppliers
-  FOR ALL USING (
+  FOR UPDATE, DELETE USING (
     EXISTS (
       SELECT 1 FROM public.restaurants r
       WHERE r.id = suppliers.restaurant_id
@@ -553,6 +553,25 @@ CREATE POLICY "Staff can manage suppliers" ON public.suppliers
       ))
     )
   );
+CREATE POLICY "Staff can add suppliers"
+ON public.suppliers
+FOR INSERT
+WITH CHECK (
+  EXISTS (
+    SELECT 1
+    FROM public.restaurants r
+    WHERE r.id = suppliers.restaurant_id
+      AND (
+        r.owner_id = auth.uid()
+        OR EXISTS (
+          SELECT 1
+          FROM public.staff_assignments sa
+          WHERE sa.user_id = auth.uid()
+            AND sa.restaurant_id = r.id
+        )
+      )
+  )
+);
 
 -- ============================================================================
 -- WASTE LOGS TABLE

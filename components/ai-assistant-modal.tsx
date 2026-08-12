@@ -200,36 +200,36 @@ export function AIAssistantModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#2B211C]/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+      <div className="bg-[#2B211C] border border-[#3B2E28] text-[#F7F3ED] rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/50">
+        <div className="p-5 border-b border-[#3B2E28] flex items-center justify-between bg-[#221A16]">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 rounded-xl text-amber-400">
+            <div className="p-2.5 bg-[#B85C3E]/20 border border-[#B85C3E]/30 rounded-xl text-[#D9A441]">
               <Sparkles className="w-5 h-5 animate-pulse" />
             </div>
             <div>
               <h2 className="font-bold text-lg text-white flex items-center gap-2">
                 Luxe Operations Copilot
-                <span className="text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-mono bg-[#D9A441]/20 text-[#D9A441] border border-[#D9A441]/30 px-2 py-0.5 rounded-full">
                   Gemini 2.5
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">Predictive analytics, automated upselling & sentiment analysis</p>
+              <p className="text-xs text-[#D5CCC1]">Predictive analytics, automated upselling & sentiment analysis</p>
             </div>
           </div>
-          <Button variant="ghost" size="icon" onClick={onClose} className="text-slate-400 hover:text-white">
+          <Button variant="ghost" size="icon" onClick={onClose} className="text-[#D5CCC1] hover:text-white hover:bg-[#3B2E28]">
             <X className="w-5 h-5" />
           </Button>
         </div>
 
         {/* Tab Selector */}
-        <div className="p-2 bg-slate-950/60 border-b border-slate-800/80 flex flex-wrap gap-1">
+        <div className="p-2 bg-[#221A16] border-b border-[#3B2E28] flex flex-wrap gap-1">
           <Button
             variant={activeTab === 'no-show' ? 'secondary' : 'ghost'}
             size="sm"
             onClick={() => { setActiveTab('no-show'); setResult(null) }}
-            className={`text-xs gap-1.5 ${activeTab === 'no-show' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-slate-400'}`}
+            className={`text-xs gap-1.5 ${activeTab === 'no-show' ? 'bg-[#B85C3E] text-white border border-[#B85C3E]' : 'text-[#D5CCC1] hover:bg-[#3B2E28]'}`}
           >
             <AlertTriangle className="w-3.5 h-3.5" /> No-Show Risk
           </Button>
@@ -237,7 +237,7 @@ export function AIAssistantModal({
             variant={activeTab === 'upsell' ? 'secondary' : 'ghost'}
             size="sm"
             onClick={() => { setActiveTab('upsell'); setResult(null) }}
-            className={`text-xs gap-1.5 ${activeTab === 'upsell' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-slate-400'}`}
+            className={`text-xs gap-1.5 ${activeTab === 'upsell' ? 'bg-[#B85C3E] text-white border border-[#B85C3E]' : 'text-[#D5CCC1] hover:bg-[#3B2E28]'}`}
           >
             <Wine className="w-3.5 h-3.5" /> Sommelier Pairings
           </Button>
@@ -245,7 +245,7 @@ export function AIAssistantModal({
             variant={activeTab === 'sentiment' ? 'secondary' : 'ghost'}
             size="sm"
             onClick={() => { setActiveTab('sentiment'); setResult(null) }}
-            className={`text-xs gap-1.5 ${activeTab === 'sentiment' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-slate-400'}`}
+            className={`text-xs gap-1.5 ${activeTab === 'sentiment' ? 'bg-[#B85C3E] text-white border border-[#B85C3E]' : 'text-[#D5CCC1] hover:bg-[#3B2E28]'}`}
           >
             <MessageSquare className="w-3.5 h-3.5" /> Sentiment NLP
           </Button>
@@ -253,7 +253,7 @@ export function AIAssistantModal({
             variant={activeTab === 'campaign' ? 'secondary' : 'ghost'}
             size="sm"
             onClick={() => { setActiveTab('campaign'); setResult(null) }}
-            className={`text-xs gap-1.5 ${activeTab === 'campaign' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-slate-400'}`}
+            className={`text-xs gap-1.5 ${activeTab === 'campaign' ? 'bg-[#B85C3E] text-white border border-[#B85C3E]' : 'text-[#D5CCC1] hover:bg-[#3B2E28]'}`}
           >
             <Users className="w-3.5 h-3.5" /> Campaign Copy
           </Button>
@@ -261,7 +261,7 @@ export function AIAssistantModal({
             variant={activeTab === 'forecast' ? 'secondary' : 'ghost'}
             size="sm"
             onClick={() => { setActiveTab('forecast'); setResult(null) }}
-            className={`text-xs gap-1.5 ${activeTab === 'forecast' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-slate-400'}`}
+            className={`text-xs gap-1.5 ${activeTab === 'forecast' ? 'bg-[#B85C3E] text-white border border-[#B85C3E]' : 'text-[#D5CCC1] hover:bg-[#3B2E28]'}`}
           >
             <TrendingUp className="w-3.5 h-3.5" /> Demand Forecast
           </Button>
@@ -269,7 +269,7 @@ export function AIAssistantModal({
             variant={activeTab === 'chat' ? 'secondary' : 'ghost'}
             size="sm"
             onClick={() => { setActiveTab('chat'); setResult(null) }}
-            className={`text-xs gap-1.5 ${activeTab === 'chat' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'text-slate-400'}`}
+            className={`text-xs gap-1.5 ${activeTab === 'chat' ? 'bg-[#B85C3E] text-white border border-[#B85C3E]' : 'text-[#D5CCC1] hover:bg-[#3B2E28]'}`}
           >
             <Bot className="w-3.5 h-3.5" /> Operations Q&A
           </Button>

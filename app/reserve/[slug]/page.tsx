@@ -48,7 +48,7 @@ export default async function PublicReservePage({
 
   if (!restaurant.onlineReservationsEnabled) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+      <div className="min-h-screen bg-[#F7F3ED] text-[#292421] flex flex-col font-sans">
         <CustomerPortalHeader
           slug={slug}
           restaurantName={restaurant.name}
@@ -57,16 +57,16 @@ export default async function PublicReservePage({
           customerName={account?.firstName}
         />
         <div className="flex-1 flex flex-col items-center justify-center gap-3 px-4 text-center">
-          <h1 className="font-serif text-2xl font-bold text-white">{restaurant.name}</h1>
-          <p className="text-slate-400 max-w-sm">
+          <h1 className="font-serif text-2xl font-bold text-[#292421]">{restaurant.name}</h1>
+          <p className="text-[#776F68] max-w-sm">
             Online reservations aren&apos;t currently enabled for this location — please call us to book your table.
           </p>
           {restaurant.phone && (
-            <p className="text-sm font-mono font-bold text-amber-400 bg-amber-500/10 px-4 py-2 rounded-xl border border-amber-500/20">
+            <p className="text-sm font-mono font-bold text-[#B85C3E] bg-[#B85C3E]/10 px-4 py-2 rounded-xl border border-[#B85C3E]/20">
               {restaurant.phone}
             </p>
           )}
-          <Link href={`/order/${slug}`} className="mt-2 text-sm text-amber-400 hover:underline">
+          <Link href={`/order/${slug}`} className="mt-2 text-sm text-[#B85C3E] hover:underline font-semibold">
             Browse Menu & Order Online &rarr;
           </Link>
         </div>
@@ -75,7 +75,7 @@ export default async function PublicReservePage({
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
+    <div className="min-h-screen bg-[#F7F3ED] text-[#292421] font-sans">
       <CustomerPortalHeader
         slug={slug}
         restaurantName={restaurant.name}

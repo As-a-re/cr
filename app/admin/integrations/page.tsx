@@ -20,6 +20,13 @@ export default function IntegrationsPage() {
 
   const integrations = [
     {
+      name: 'WhatsApp Business API',
+      category: 'Multi-tenant WhatsApp messaging, AI reservations & orders',
+      connected: true,
+      note: 'Active Multi-Tenant WhatsApp Business API & Webhook integration.',
+      href: '/admin/integrations/whatsapp',
+    },
+    {
       name: 'Paystack Payments',
       category: 'Card processing on the POS checkout',
       connected: context?.hasPaystack,

@@ -801,7 +801,7 @@ export async function createCustomer(data: unknown) {
 └─────────────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
-│  Better Auth Backend                              │
+│  Nextjs Backend                              │
 │  ├─ Find user by email                           │
 │  ├─ Verify password hash                         │
 │  ├─ Generate/renew session                       │
@@ -1316,12 +1316,8 @@ const ordersWithItems = await db.query.orders.findMany({
 ### Environment Variables
 
 ```env
-# Database (Neon)
-DATABASE_URL=postgresql://user:pass@neon.tech/db
-
-# Authentication (Better Auth)
-BETTER_AUTH_SECRET=<generated-via-openssl>
-BETTER_AUTH_URL=https://restaurantos.example.com
+# Database (Supabase)
+DATABASE_URL=https://...supabase.co
 
 # Node Environment
 NODE_ENV=production
@@ -1368,7 +1364,7 @@ Post-Deployment:
 
 ```
 Vertical Scaling (Database):
-├─ Neon scales automatically
+├─ Supabase scales automatically
 ├─ Connection pooling enabled
 └─ Caching layer (Redis) for hot data
 
@@ -1380,7 +1376,7 @@ Horizontal Scaling (App):
 
 Monitoring:
 ├─ Vercel Analytics
-├─ PostgreSQL metrics (Neon dashboard)
+├─ Supabase dashboard
 ├─ Sentry error tracking
 └─ Custom application metrics
 ```
@@ -1398,22 +1394,20 @@ Frontend:
 ├─ Components: shadcn/ui (Radix UI + Tailwind)
 ├─ Animations: Framer Motion
 ├─ Forms: React Hook Form + Zod
-├─ HTTP: Fetch API + Server Actions
-└─ Auth Client: Better Auth (hooks)
+└─ HTTP: Fetch API + Server Actions
+
 
 Backend:
 ├─ Runtime: Node.js 18+ (Vercel Functions)
 ├─ Framework: Next.js 16 API Routes & Server Actions
-├─ Database: Neon PostgreSQL (Serverless)
-├─ ORM: Drizzle ORM (Type-safe)
-├─ Auth: Better Auth (Session-based)
+├─ Database: Supabase 
 ├─ Validation: Zod
 └─ Error Handling: Custom error classes
 
 DevOps:
 ├─ Deployment: Vercel
 ├─ Git: GitHub (main branch)
-├─ Database: Neon PostgreSQL
+├─ Database: Supabase
 ├─ Monitoring: Vercel Analytics + Custom
 ├─ CI/CD: GitHub Actions (if needed)
 └─ Environment: Production + Preview

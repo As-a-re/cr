@@ -511,6 +511,158 @@ export const auditLogsRelations = relations(auditLogs, ({ one }) => ({
 }))
 
 // ---------------------------------------------------------------------------
+// Multi-Tenant WhatsApp Integration Tables
+// ---------------------------------------------------------------------------
+export const whatsappConnections = pgTable('whatsapp_connections', {
+  id: text('id').primaryKey(),
+  restaurantId: text('restaurantId')
+    .notNull()
+    .references(() => restaurants.id, { onDelete: 'cascade' }),
+  whatsappBusinessAccountId: text('whatsappBusinessAccountId'),
+  phoneNumberId: text('phoneNumberId'),
+  phoneNumber: text('phoneNumber'),
+  displayName: text('displayName'),
+  status: text('status').default('not_connected'), // 'not_connected' | 'connecting' | 'connected' | 'disconnected' | 'error'
+  accessToken: text('accessToken'),
+  webhookVerifyToken: text('webhookVerifyToken'),
+  metadata: text('metadata'), // JSON string for meta details, WABA scope info
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const whatsappContacts = pgTable('whatsapp_contacts', {
+  id: text('id').primaryKey(),
+  restaurantId: text('restaurantId')
+    .notNull()
+    .references(() => restaurants.id, { onDelete: 'cascade' }),
+  customerId: text('customerId')
+    .notNull()
+    .references(() => customers.id, { onDelete: 'cascade' }),
+  whatsappConnectionId: text('whatsappConnectionId')
+    .references(() => whatsappConnections.id, { onDelete: 'set null' }),
+  phoneNumber: text('phoneNumber').notNull(),
+  displayName: text('displayName'),
+  whatsappUserId: text('whatsappUserId'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const whatsappConversations = pgTable('whatsapp_conversations', {
+  id: text('id').primaryKey(),
+  restaurantId: text('restaurantId')
+    .notNull()
+    .references(() => restaurants.id, { onDelete: 'cascade' }),
+  customerId: text('customerId')
+    .notNull()
+    .references(() => customers.id, { onDelete: 'cascade' }),
+  whatsappConnectionId: text('whatsappConnectionId')
+    .references(() => whatsappConnections.id, { onDelete: 'set null' }),
+  status: text('status').default('active'), // 'active' | 'waiting_for_customer' | 'human_required' | 'closed'
+  currentFlow: text('currentFlow').default('general'), // 'general' | 'reservation' | 'order' | 'loyalty'
+  currentStep: text('currentStep'),
+  context: text('context'), // JSON string with flow payload
+  assignedStaffId: text('assignedStaffId').references(() => user.id),
+  lastMessageAt: timestamp('lastMessageAt').notNull().defaultNow(),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const whatsappMessages = pgTable('whatsapp_messages', {
+  id: text('id').primaryKey(),
+  restaurantId: text('restaurantId')
+    .notNull()
+    .references(() => restaurants.id, { onDelete: 'cascade' }),
+  conversationId: text('conversationId')
+    .notNull()
+    .references(() => whatsappConversations.id, { onDelete: 'cascade' }),
+  customerId: text('customerId')
+    .notNull()
+    .references(() => customers.id, { onDelete: 'cascade' }),
+  whatsappConnectionId: text('whatsappConnectionId')
+    .references(() => whatsappConnections.id, { onDelete: 'set null' }),
+  direction: text('direction').notNull(), // 'inbound' | 'outbound'
+  messageType: text('messageType').default('text'), // 'text' | 'interactive' | 'template' | 'image'
+  whatsappMessageId: text('whatsappMessageId'),
+  content: text('content').notNull(),
+  metadata: text('metadata'), // JSON string for button selections, template parameters, status details
+  status: text('status').default('sent'), // 'queued' | 'sent' | 'delivered' | 'read' | 'failed'
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+})
+
+export const whatsappTemplates = pgTable('whatsapp_templates', {
+  id: text('id').primaryKey(),
+  restaurantId: text('restaurantId')
+    .notNull()
+    .references(() => restaurants.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  category: text('category').default('UTILITY'), // 'MARKETING' | 'UTILITY' | 'AUTHENTICATION'
+  language: text('language').default('en_US'),
+  status: text('status').default('APPROVED'), // 'APPROVED' | 'PENDING' | 'REJECTED'
+  body: text('body').notNull(),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+// WhatsApp Relations
+export const whatsappConnectionsRelations = relations(whatsappConnections, ({ one, many }) => ({
+  restaurant: one(restaurants, {
+    fields: [whatsappConnections.restaurantId],
+    references: [restaurants.id],
+  }),
+  conversations: many(whatsappConversations),
+  messages: many(whatsappMessages),
+}))
+
+export const whatsappContactsRelations = relations(whatsappContacts, ({ one }) => ({
+  restaurant: one(restaurants, {
+    fields: [whatsappContacts.restaurantId],
+    references: [restaurants.id],
+  }),
+  customer: one(customers, {
+    fields: [whatsappContacts.customerId],
+    references: [customers.id],
+  }),
+}))
+
+export const whatsappConversationsRelations = relations(whatsappConversations, ({ one, many }) => ({
+  restaurant: one(restaurants, {
+    fields: [whatsappConversations.restaurantId],
+    references: [restaurants.id],
+  }),
+  customer: one(customers, {
+    fields: [whatsappConversations.customerId],
+    references: [customers.id],
+  }),
+  messages: many(whatsappMessages),
+  assignedStaff: one(user, {
+    fields: [whatsappConversations.assignedStaffId],
+    references: [user.id],
+  }),
+}))
+
+export const whatsappMessagesRelations = relations(whatsappMessages, ({ one }) => ({
+  restaurant: one(restaurants, {
+    fields: [whatsappMessages.restaurantId],
+    references: [restaurants.id],
+  }),
+  conversation: one(whatsappConversations, {
+    fields: [whatsappMessages.conversationId],
+    references: [whatsappConversations.id],
+  }),
+  customer: one(customers, {
+    fields: [whatsappMessages.customerId],
+    references: [customers.id],
+  }),
+}))
+
+export const whatsappTemplatesRelations = relations(whatsappTemplates, ({ one }) => ({
+  restaurant: one(restaurants, {
+    fields: [whatsappTemplates.restaurantId],
+    references: [restaurants.id],
+  }),
+}))
+
+// ---------------------------------------------------------------------------
 // Inferred row types, for use across server actions and components without
 // re-declaring shapes by hand.
 // ---------------------------------------------------------------------------
@@ -532,3 +684,8 @@ export type WasteLog = typeof wasteLogs.$inferSelect
 export type FeedbackEntry = typeof feedbackEntries.$inferSelect
 export type RolePermission = typeof rolePermissions.$inferSelect
 export type AuditLog = typeof auditLogs.$inferSelect
+export type WhatsappConnection = typeof whatsappConnections.$inferSelect
+export type WhatsappContact = typeof whatsappContacts.$inferSelect
+export type WhatsappConversation = typeof whatsappConversations.$inferSelect
+export type WhatsappMessage = typeof whatsappMessages.$inferSelect
+export type WhatsappTemplate = typeof whatsappTemplates.$inferSelect

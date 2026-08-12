@@ -119,22 +119,22 @@ export default function RootPortalPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-amber-500/30">
+    <div className="min-h-screen bg-[#F7F3ED] text-[#292421] font-sans selection:bg-[#D9A441]/30">
       {/* Top Header Bar */}
-      <header className="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-[#E3DACD] bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-400 flex items-center justify-center font-bold text-slate-950 text-xl font-serif shadow-lg shadow-amber-500/20">
+            <div className="w-10 h-10 rounded-xl bg-[#B85C3E] flex items-center justify-center font-bold text-white text-xl font-serif shadow-md shadow-[#B85C3E]/20">
               L
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-serif font-bold text-lg text-white tracking-wide">Culinary Pulse</span>
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="font-serif font-bold text-lg text-[#292421] tracking-wide">Culinary Pulse</span>
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-[#D9A441]/20 text-[#2B211C] border border-[#D9A441]/40">
                   Luxe Platform v2.5
                 </span>
               </div>
-              <p className="text-xs text-slate-400 font-mono">Restaurant Operations & Predictive Intelligence</p>
+              <p className="text-xs text-[#776F68] font-mono">Restaurant Operations & Predictive Intelligence</p>
             </div>
           </div>
 
@@ -142,20 +142,20 @@ export default function RootPortalPage() {
             <Button
               onClick={() => setAiModalOpen(true)}
               size="sm"
-              className="bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold gap-1.5"
+              className="bg-[#D9A441]/15 hover:bg-[#D9A441]/25 text-[#2B211C] border border-[#D9A441]/40 text-xs font-semibold gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[#B85C3E]" />
               <span className="hidden sm:inline">Operations Copilot</span>
             </Button>
 
             <Link href="/sign-in">
-              <Button variant="outline" size="sm" className="border-slate-800 text-slate-300 text-xs hover:bg-slate-800 gap-1">
+              <Button variant="outline" size="sm" className="border-[#E3DACD] text-[#292421] text-xs hover:bg-[#EFE9DF] gap-1">
                 <LogIn className="w-3.5 h-3.5" /> Sign In
               </Button>
             </Link>
 
             <Link href="/onboarding/setup">
-              <Button size="sm" className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs gap-1.5 shadow-lg shadow-amber-500/20">
+              <Button size="sm" className="bg-[#B85C3E] hover:bg-[#A04E33] text-white font-bold text-xs gap-1.5 shadow-md shadow-[#B85C3E]/20">
                 Setup Wizard
               </Button>
             </Link>
@@ -170,15 +170,15 @@ export default function RootPortalPage() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900/95 to-amber-950/40 border border-amber-500/30 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8"
+          className="p-8 sm:p-10 rounded-3xl bg-[#2B211C] text-[#F7F3ED] border border-[#3B2E28] shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8"
         >
           {/* Ambient Background Glows */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9A441]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#B85C3E]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9A441]/20 border border-[#D9A441]/40 text-[#D9A441] text-xs font-mono font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-[#D9A441] animate-pulse" />
               <span>Full-Stack Operations & Real-Time Data Sync</span>
             </div>
             <motion.h1 
@@ -190,7 +190,7 @@ export default function RootPortalPage() {
               Integrated Restaurant Operations & Predictive CRM
             </motion.h1>
             <motion.p 
-              className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal"
+              className="text-sm sm:text-base text-[#D5CCC1] leading-relaxed font-normal"
               initial="hidden"
               animate="visible"
               variants={slideInTextVariants}
@@ -202,51 +202,51 @@ export default function RootPortalPage() {
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <Button
                 onClick={() => handleLaunchRole('Manager')}
-                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-3 px-5 shadow-lg shadow-amber-500/20 gap-2"
+                className="bg-[#B85C3E] hover:bg-[#9E4A2E] text-white font-bold text-xs py-3 px-5 shadow-lg shadow-[#B85C3E]/30 gap-2"
               >
                 <LayoutDashboard className="w-4 h-4" /> Enter Manager Console
               </Button>
               <Button
                 onClick={() => handleLaunchRole('Host')}
                 variant="outline"
-                className="border-slate-700 text-slate-200 text-xs py-3 px-4 hover:border-amber-500/50 gap-2 bg-slate-900/80"
+                className="border-[#4A3B33] text-[#F7F3ED] text-xs py-3 px-4 hover:bg-[#3B2E28] gap-2 bg-[#3B2E28]"
               >
-                <Grid className="w-4 h-4 text-sky-400" /> Host Floor Plan
+                <Grid className="w-4 h-4 text-[#D9A441]" /> Host Floor Plan
               </Button>
               <Button
                 onClick={() => handleLaunchRole('Server')}
                 variant="outline"
-                className="border-slate-700 text-slate-200 text-xs py-3 px-4 hover:border-amber-500/50 gap-2 bg-slate-900/80"
+                className="border-[#4A3B33] text-[#F7F3ED] text-xs py-3 px-4 hover:bg-[#3B2E28] gap-2 bg-[#3B2E28]"
               >
-                <ShoppingBag className="w-4 h-4 text-emerald-400" /> Touch POS
+                <ShoppingBag className="w-4 h-4 text-[#63B782]" /> Touch POS
               </Button>
             </div>
           </div>
 
           {/* Platform Overview Card */}
-          <div className="bg-slate-950/90 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4 shrink-0 max-w-sm relative z-10">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-serif font-bold text-amber-400 flex items-center gap-2">
+          <div className="bg-[#221A16] border border-[#3B2E28] p-6 rounded-2xl shadow-xl space-y-4 shrink-0 max-w-sm relative z-10">
+            <div className="flex items-center justify-between border-b border-[#3B2E28] pb-3">
+              <span className="text-xs font-serif font-bold text-[#D9A441] flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Built On
               </span>
             </div>
 
             <div className="space-y-3 text-xs font-mono">
-              <div className="flex justify-between items-center text-slate-300">
+              <div className="flex justify-between items-center text-[#F7F3ED]">
                 <span>Data Storage</span>
-                <span className="text-amber-400 font-bold">PostgreSQL</span>
+                <span className="text-[#D9A441] font-bold">PostgreSQL</span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
+              <div className="flex justify-between items-center text-[#F7F3ED]">
                 <span>Authentication</span>
-                <span className="text-emerald-400 font-bold">Secure Sign-In</span>
+                <span className="text-[#63B782] font-bold">Secure Sign-In</span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
+              <div className="flex justify-between items-center text-[#F7F3ED]">
                 <span>Payments</span>
-                <span className="text-sky-400 font-bold">Paystack</span>
+                <span className="text-[#D9A441] font-bold">Paystack</span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
+              <div className="flex justify-between items-center text-[#F7F3ED]">
                 <span>Get Started</span>
-                <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded text-xs font-bold">
+                <span className="bg-[#B85C3E] text-white px-2 py-0.5 rounded text-xs font-bold">
                   Create an Account
                 </span>
               </div>
@@ -256,12 +256,12 @@ export default function RootPortalPage() {
 
         {/* User Roles & System Access Section */}
         <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#E3DACD] pb-4">
             <div>
-              <h2 className="text-2xl font-serif font-bold text-white flex items-center gap-2">
-                <Users className="w-6 h-6 text-amber-400" /> System Users & Role Workspaces
+              <h2 className="text-2xl font-serif font-bold text-[#292421] flex items-center gap-2">
+                <Users className="w-6 h-6 text-[#B85C3E]" /> System Users & Role Workspaces
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-[#776F68] mt-1">
                 Select your operational role below to enter the dedicated interface tailored for your shift responsibilities.
               </p>
             </div>
@@ -273,32 +273,32 @@ export default function RootPortalPage() {
               return (
                 <Card
                   key={r.role}
-                  className={`p-6 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 transition-all space-y-4 group relative overflow-hidden flex flex-col justify-between`}
+                  className="p-6 rounded-2xl bg-white border border-[#E3DACD] hover:border-[#B85C3E]/50 transition-all space-y-4 group relative overflow-hidden flex flex-col justify-between shadow-xs"
                 >
                   <div className="space-y-3">
                     <div className="flex justify-between items-start">
                       <div className="flex items-center gap-3">
-                        <div className={`p-3 rounded-xl bg-gradient-to-br ${r.color} border shadow-inner`}>
+                        <div className="p-3 rounded-xl bg-[#F7F3ED] border border-[#E3DACD] text-[#B85C3E]">
                           <Icon className="w-6 h-6" />
                         </div>
                         <div>
-                          <h3 className="font-serif font-bold text-lg text-orange-500 group-hover:text-orange-300 transition-colors">
+                          <h3 className="font-serif font-bold text-lg text-[#292421] group-hover:text-[#B85C3E] transition-colors">
                             {r.title}
                           </h3>
-                          <p className="text-xs font-mono text-slate-400">Access: {r.access}</p>
+                          <p className="text-xs font-mono text-[#776F68]">Access: {r.access}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#EFE9DF] text-[#292421] border border-[#E3DACD]">
                         {r.badge}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-300 leading-relaxed">{r.desc}</p>
+                    <p className="text-xs text-[#776F68] leading-relaxed">{r.desc}</p>
                   </div>
 
                   <Button
                     onClick={() => handleLaunchRole(r.role)}
-                    className="w-full bg-amber-500/10 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/30 font-bold text-xs py-2.5 gap-2 transition-all mt-2"
+                    className="w-full bg-[#B85C3E] hover:bg-[#9E4A2E] text-white font-bold text-xs py-2.5 gap-2 transition-all mt-2 shadow-xs"
                   >
                     <span>{r.action}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -310,13 +310,13 @@ export default function RootPortalPage() {
         </div>
 
         {/* Data & Security Summary */}
-        <Card className="p-6 bg-slate-900/80 border-slate-800 rounded-2xl space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <Card className="p-6 bg-white border-[#E3DACD] rounded-2xl space-y-4 shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E3DACD] pb-4">
             <div>
-              <h3 className="font-serif font-bold text-lg text-white flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" /> Your Data, Persisted Securely
+              <h3 className="font-serif font-bold text-lg text-[#292421] flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#3F7D5A]" /> Your Data, Persisted Securely
               </h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-[#776F68] mt-1">
                 Every reservation, order, and customer profile your team creates is saved directly to your restaurant's
                 database — not local demo storage. Sign in to see your live numbers.
               </p>
@@ -324,12 +324,12 @@ export default function RootPortalPage() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link href="/sign-up">
-                <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs gap-1.5 h-9">
+                <Button className="bg-[#B85C3E] hover:bg-[#9E4A2E] text-white font-bold text-xs gap-1.5 h-9">
                   Create Your Account
                 </Button>
               </Link>
               <Link href="/sign-in">
-                <Button variant="outline" className="border-slate-800 text-slate-300 hover:bg-slate-800 text-xs gap-1.5 h-9">
+                <Button variant="outline" className="border-[#E3DACD] text-[#292421] hover:bg-[#EFE9DF] text-xs gap-1.5 h-9">
                   Sign In
                 </Button>
               </Link>
@@ -337,29 +337,29 @@ export default function RootPortalPage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
-              <span className="text-slate-400 block">Customer CRM</span>
-              <strong className="text-white text-base">Live DB</strong>
+            <div className="p-3 bg-[#F7F3ED] rounded-xl border border-[#E3DACD]">
+              <span className="text-[#776F68] block">Customer CRM</span>
+              <strong className="text-[#292421] text-base">Live DB</strong>
             </div>
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
-              <span className="text-slate-400 block">Reservations</span>
-              <strong className="text-emerald-400 text-base">Live DB</strong>
+            <div className="p-3 bg-[#F7F3ED] rounded-xl border border-[#E3DACD]">
+              <span className="text-[#776F68] block">Reservations</span>
+              <strong className="text-[#3F7D5A] text-base">Live DB</strong>
             </div>
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
-              <span className="text-slate-400 block">Orders & POS</span>
-              <strong className="text-sky-400 text-base">Live DB</strong>
+            <div className="p-3 bg-[#F7F3ED] rounded-xl border border-[#E3DACD]">
+              <span className="text-[#776F68] block">Orders & POS</span>
+              <strong className="text-[#B85C3E] text-base">Live DB</strong>
             </div>
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
-              <span className="text-slate-400 block">Payments</span>
-              <strong className="text-amber-400 text-base">Paystack</strong>
+            <div className="p-3 bg-[#F7F3ED] rounded-xl border border-[#E3DACD]">
+              <span className="text-[#776F68] block">Payments</span>
+              <strong className="text-[#D9A441] text-base">Paystack</strong>
             </div>
           </div>
         </Card>
 
         {/* All Available Application Modules */}
         <div className="space-y-4">
-          <h2 className="font-serif font-bold text-xl text-white flex items-center gap-2">
-            <Zap className="w-5 h-5 text-amber-400" /> Complete Platform Modules Directory
+          <h2 className="font-serif font-bold text-xl text-[#292421] flex items-center gap-2">
+            <Zap className="w-5 h-5 text-[#B85C3E]" /> Complete Platform Modules Directory
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -386,17 +386,17 @@ export default function RootPortalPage() {
               const Icon = m.icon
               return (
                 <Link key={idx} href={m.href}>
-                  <Card className="p-5 bg-slate-900/80 border-slate-800 rounded-2xl hover:border-amber-500/50 transition-all cursor-pointer h-full flex flex-col justify-between group">
+                  <Card className="p-5 bg-white border-[#E3DACD] rounded-2xl hover:border-[#B85C3E]/60 transition-all cursor-pointer h-full flex flex-col justify-between group shadow-xs">
                     <div className="space-y-2">
-                      <div className="w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-amber-400 group-hover:border-amber-500/40">
+                      <div className="w-9 h-9 rounded-xl bg-[#F7F3ED] border border-[#E3DACD] flex items-center justify-center text-[#B85C3E] group-hover:border-[#B85C3E]/40">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <h3 className="font-bold text-base text-orange-500 group-hover:text-orange-300 transition-colors">
+                      <h3 className="font-bold text-base text-[#292421] group-hover:text-[#B85C3E] transition-colors">
                         {m.title}
                       </h3>
-                      <p className="text-xs text-slate-400 leading-snug">{m.desc}</p>
+                      <p className="text-xs text-[#776F68] leading-snug">{m.desc}</p>
                     </div>
-                    <div className="pt-4 flex items-center gap-1 text-xs font-bold text-amber-400">
+                    <div className="pt-4 flex items-center gap-1 text-xs font-bold text-[#B85C3E]">
                       <span>Launch Screen</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>

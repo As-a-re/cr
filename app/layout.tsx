@@ -38,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased bg-slate-950 text-slate-100 min-h-screen selection:bg-amber-500/30 selection:text-amber-200">
+    <html lang="en">
+      <body className="antialiased bg-[#F7F3ED] text-[#292421] min-h-screen selection:bg-[#D9A441]/30 selection:text-[#292421]">
         <CRMProvider>{children}</CRMProvider>
       </body>
     </html>

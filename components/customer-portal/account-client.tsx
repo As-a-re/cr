@@ -124,7 +124,7 @@ export function AccountClient({
 
   if (!account) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+      <div className="min-h-screen bg-[#F7F3ED] text-[#292421] flex flex-col font-sans">
         <CustomerPortalHeader slug={slug} restaurantName={restaurantName} />
         <div className="flex-1 flex items-center justify-center p-4 sm:p-6">
           <AuthPanel slug={slug} restaurantId={restaurantId} restaurantName={restaurantName} />
@@ -740,20 +740,20 @@ function AuthPanel({
 
   return (
     <div className="w-full max-w-md">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8 shadow-2xl">
-        <div className="absolute -top-16 -right-16 size-48 rounded-full bg-amber-500/10 blur-2xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl border border-[#E3DACD] bg-white p-6 sm:p-8 shadow-xl">
+        <div className="absolute -top-16 -right-16 size-48 rounded-full bg-[#B85C3E]/10 blur-2xl pointer-events-none" />
 
         <div className="text-center mb-6">
-          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 shadow-lg shadow-amber-500/20 text-slate-950 font-bold">
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-[#2B211C] text-[#D9A441] font-bold shadow-md">
             <Utensils className="size-6" />
           </div>
-          <span className="text-xs font-semibold text-amber-400 uppercase tracking-widest">
+          <span className="text-xs font-semibold text-[#B85C3E] uppercase tracking-widest">
             {restaurantName}
           </span>
-          <h1 className="font-serif text-2xl font-bold text-white mt-1">
+          <h1 className="font-serif text-2xl font-bold text-[#292421] mt-1">
             {mode === 'sign-in' ? 'Sign In to Customer Portal' : 'Create Customer VIP Account'}
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#776F68] mt-1">
             Earn loyalty points on every order & track reservations easily
           </p>
         </div>
@@ -762,7 +762,7 @@ function AuthPanel({
           {mode === 'sign-up' && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-200 mb-1">
+                <label className="block text-xs font-medium text-[#776F68] mb-1">
                   First name
                 </label>
                 <input
@@ -770,11 +770,11 @@ function AuthPanel({
                   onChange={(e) => setFirstName(e.target.value)}
                   required
                   placeholder="John"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  className="w-full rounded-lg border border-[#E3DACD] bg-white px-3 py-2 text-sm text-[#292421] placeholder-gray-400 focus:border-[#B85C3E] focus:outline-none focus:ring-1 focus:ring-[#B85C3E]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-200 mb-1">
+                <label className="block text-xs font-medium text-[#776F68] mb-1">
                   Last name
                 </label>
                 <input
@@ -782,15 +782,15 @@ function AuthPanel({
                   onChange={(e) => setLastName(e.target.value)}
                   required
                   placeholder="Doe"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  className="w-full rounded-lg border border-[#E3DACD] bg-white px-3 py-2 text-sm text-[#292421] placeholder-gray-400 focus:border-[#B85C3E] focus:outline-none focus:ring-1 focus:ring-[#B85C3E]"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-200 mb-1 flex items-center gap-1">
-              <Phone className="size-3 text-amber-400" /> Phone number
+            <label className="block text-xs font-medium text-[#776F68] mb-1 flex items-center gap-1">
+              <Phone className="size-3 text-[#B85C3E]" /> Phone number
             </label>
             <input
               type="tel"
@@ -798,28 +798,28 @@ function AuthPanel({
               onChange={(e) => setPhone(e.target.value)}
               required
               placeholder="+1234567890"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="w-full rounded-lg border border-[#E3DACD] bg-white px-3 py-2 text-sm text-[#292421] placeholder-gray-400 focus:border-[#B85C3E] focus:outline-none focus:ring-1 focus:ring-[#B85C3E]"
             />
           </div>
 
           {mode === 'sign-up' && (
             <div>
-              <label className="block text-xs font-medium text-slate-200 mb-1 flex items-center gap-1">
-                <Mail className="size-3 text-amber-400" /> Email (optional)
+              <label className="block text-xs font-medium text-[#776F68] mb-1 flex items-center gap-1">
+                <Mail className="size-3 text-[#B85C3E]" /> Email (optional)
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="john@example.com"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="w-full rounded-lg border border-[#E3DACD] bg-white px-3 py-2 text-sm text-[#292421] placeholder-gray-400 focus:border-[#B85C3E] focus:outline-none focus:ring-1 focus:ring-[#B85C3E]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-200 mb-1 flex items-center gap-1">
-              <Lock className="size-3 text-amber-400" /> Password
+            <label className="block text-xs font-medium text-[#776F68] mb-1 flex items-center gap-1">
+              <Lock className="size-3 text-[#B85C3E]" /> Password
             </label>
             <input
               type="password"
@@ -828,19 +828,19 @@ function AuthPanel({
               required
               minLength={8}
               placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="w-full rounded-lg border border-[#E3DACD] bg-white px-3 py-2 text-sm text-[#292421] placeholder-gray-400 focus:border-[#B85C3E] focus:outline-none focus:ring-1 focus:ring-[#B85C3E]"
             />
           </div>
 
           {error && (
-            <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-lg">
+            <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-lg">
               {error}
             </p>
           )}
 
           <Button
             type="submit"
-            className="w-full bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 py-2.5 text-sm"
+            className="w-full bg-[#B85C3E] text-white font-bold hover:bg-[#9E4A2E] py-2.5 text-sm shadow-md"
             disabled={loading}
           >
             {loading ? <Loader2 className="size-4 animate-spin mr-2" /> : null}
@@ -848,13 +848,13 @@ function AuthPanel({
           </Button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-slate-800 text-center space-y-2">
+        <div className="mt-6 pt-4 border-t border-[#E3DACD] text-center space-y-2">
           <button
             onClick={() => {
               setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in')
               setError(null)
             }}
-            className="text-xs font-semibold text-amber-400 hover:text-amber-300 hover:underline"
+            className="text-xs font-semibold text-[#B85C3E] hover:underline"
           >
             {mode === 'sign-in'
               ? "Don't have an account? Sign up here"
@@ -864,7 +864,7 @@ function AuthPanel({
           <div>
             <Link
               href={`/order/${slug}`}
-              className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-[#776F68] hover:text-[#292421] transition-colors"
             >
               Continue browsing menu without signing in &rarr;
             </Link>
